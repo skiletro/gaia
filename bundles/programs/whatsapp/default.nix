@@ -16,7 +16,9 @@
 
     xdg.configFile = {
       "zapfast/settings.json".source = (pkgs.formats.json {}).generate "zapfast-settings.json" {
+        check_for_updates = false;
         custom_theme = "stylix.json";
+        keep_running_in_background = false;
         theme = config.stylix.polarity;
       };
 
