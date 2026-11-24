@@ -6,6 +6,14 @@
   }: {
     home.packages = [pkgs.zapfast];
 
+    xdg.dataFile."applications/zapfast.desktop".source = pkgs.runCommand "zapfast.desktop" {} ''
+      install -m644 ${pkgs.zapfast}/share/applications/zapfast.desktop $out
+      substituteInPlace $out \
+        --replace-fail "Name=ZapFast" "Name=WhatsApp" \
+        --replace-fail "Name=Quit ZapFast" "Name=Quit WhatsApp" \
+        --replace-fail "Icon=zapfast" "Icon=whatsapp"
+    '';
+
     xdg.configFile = {
       "zapfast/settings.json".source = (pkgs.formats.json {}).generate "zapfast-settings.json" {
         custom_theme = "stylix.json";
