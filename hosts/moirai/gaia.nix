@@ -45,6 +45,7 @@
       term-utils.enable = true;
       vicinae.enable = true;
       wakatime.enable = true;
+      whatsapp.enable = true;
       yazi.enable = true;
       zellij.enable = true;
       zoxide.enable = true;
