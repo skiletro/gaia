@@ -61,6 +61,7 @@
       vicinae.enable = true;
       vrc-utils.enable = true;
       wakatime.enable = true;
+      whatsapp.enable = true;
       wine.enable = true;
       wivrn.enable = true;
       yazi.enable = true;
