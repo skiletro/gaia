@@ -16,11 +16,6 @@
           url = "https://instagram.com/direct/inbox/";
           icon = "instagram";
         }
-        {
-          name = "WhatsApp";
-          url = "https://web.whatsapp.com/";
-          icon = "whatsapp";
-        }
       ];
     };
   };
