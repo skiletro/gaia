@@ -28,7 +28,6 @@
     programs = {
       # keep-sorted start
       artcraft.enable = true;
-      broot.enable = true;
       btop.enable = true;
       devenv.enable = true;
       direnv.enable = true;
