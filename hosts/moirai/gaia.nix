@@ -35,7 +35,6 @@
       nu.enable = true;
       omp.enable = true;
       proton.enable = true;
-      pwa.enable = true;
       qbittorrent.enable = true;
       rio.enable = true;
       signal.enable = true;

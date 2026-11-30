@@ -14,14 +14,6 @@
 
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
-    chromium-webapps = {
-      url = "github:warm-vodka/nix-chromium-webapps";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        home-manager.follows = "home-manager";
-      };
-    };
-
     cursors.url = "github:lilleaila/nix-cursors";
 
     disko = {

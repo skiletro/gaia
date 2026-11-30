@@ -142,29 +142,6 @@
         "type": "github"
       }
     },
-    "chromium-webapps": {
-      "inputs": {
-        "home-manager": [
-          "home-manager"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1788192218,
-        "narHash": "sha256-+ZUDELe8j6VvJKAhbse6ctz8iOXSAyQ8XTwIgEUG8Pg=",
-        "owner": "warm-vodka",
-        "repo": "nix-chromium-webapps",
-        "rev": "0b80f0c8bcae4203650c822feb42589c7c75ab5b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "warm-vodka",
-        "repo": "nix-chromium-webapps",
-        "type": "github"
-      }
-    },
     "crane": {
       "locked": {
         "lastModified": 1793836618,
@@ -768,7 +745,6 @@
         "asahix": "asahix",
         "bundlix": "bundlix",
         "chaotic": "chaotic",
-        "chromium-webapps": "chromium-webapps",
         "cursors": "cursors",
         "disko": "disko",
         "flake-parts": "flake-parts",
