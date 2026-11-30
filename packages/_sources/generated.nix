@@ -16,24 +16,24 @@
   };
   broadcast-box = {
     pname = "broadcast-box";
-    version = "9f44925c1baae3bd317ccfbb9048536b97091e83";
+    version = "12231bcc35c8619a92ffdb25875f6bf1339603db";
     src = fetchFromGitHub {
       owner = "Glimesh";
       repo = "broadcast-box";
-      rev = "9f44925c1baae3bd317ccfbb9048536b97091e83";
+      rev = "12231bcc35c8619a92ffdb25875f6bf1339603db";
       fetchSubmodules = false;
-      sha256 = "sha256-m8whGZ2SqrmCEcz2GnvZHURU4pGeqH6UkAqx+a75Wv0=";
+      sha256 = "sha256-qxenx5Pa07pcWDTk+nGufRdByIzeFsmuvZzwjQQNlhc=";
     };
-    date = "2026-11-17";
+    date = "2026-11-24";
   };
   maloja = {
     pname = "maloja";
-    version = "3.2.10";
+    version = "3.2.11";
     src = dockerTools.pullImage {
       imageName = "krateng/maloja";
-      imageDigest = "sha256:4c39b5daa893451a379802f267a1d83f2b5d15d8b369e73349e530133cc8fdb6";
-      sha256 = "sha256-DknpuKRIXK1N5JxrO3CPhoDEiX1TlYj86lEZmCM5d5s=";
-      finalImageTag = "3.2.10";
+      imageDigest = "sha256:806df62b16d36e207ee66b037ebbad6d4910254e6735ac0224208e2c7ae18873";
+      sha256 = "sha256-LXThcMOtDOIGG4iBInp91blR6flh3XpkipDGBP/4n5g=";
+      finalImageTag = "3.2.11";
       os = "linux";
       arch = "arm64";
     };

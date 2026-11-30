@@ -192,14 +192,14 @@ diff --git a/src/input/pointer.c b/src/input/pointer.c
 diff --git a/src/manage/client.c b/src/manage/client.c
 --- a/src/manage/client.c
 +++ b/src/manage/client.c
-@@ -2354,7 +2354,10 @@ void handle_client_map(struct wl_listener *listener, void *data) {
+@@ -2410,7 +2410,10 @@ void handle_client_map(struct wl_listener *listener, void *data) {
  	client_add_jump_label_node(c);
  	client_add_dim_node(c);
  
--	c->droparea = wlr_scene_rect_create(c->scene, 0, 0, config.dropcolor);
+-	c->droparea = wlr_scene_rect_create(c->scene, 0, 0, (float[4]){0});
 +	/* A sibling node keeps the moving guide above neighboring tiled windows. */
 +	c->droparea =
-+		wlr_scene_rect_create(c->scene->node.parent, 0, 0, config.dropcolor);
++		wlr_scene_rect_create(c->scene->node.parent, 0, 0, (float[4]){0});
 +	c->droparea->accepts_input = false;
  	wlr_scene_node_lower_to_bottom(&c->droparea->node);
  	wlr_scene_node_set_position(&c->droparea->node, 0, 0);
