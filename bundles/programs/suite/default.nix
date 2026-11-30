@@ -1,50 +1,44 @@
-{lib, ...}: {
-  nixos = {pkgs, ...}: {
+_: {
+  nixos = {pkgs, ...}: let
+    thunarArchivePlugin = pkgs.thunar-archive-plugin.overrideAttrs (old: {
+      postInstall =
+        (old.postInstall or "")
+        + ''
+          install -Dm755 ${pkgs.xarchiver}/libexec/thunar-archive-plugin/xarchiver.tap \
+            $out/libexec/thunar-archive-plugin/xarchiver.tap
+        '';
+    });
+
+    thunarWithPlugins = pkgs.thunar.override {
+      thunarPlugins = [thunarArchivePlugin];
+    };
+  in {
     services = {
-      gnome = {
-        gnome-keyring.enable = true;
-        sushi.enable = true; # nautilus space preview
-      };
+      gnome.gnome-keyring.enable = true;
       gvfs.enable = true;
       tumbler.enable = true;
       udisks2.enable = true;
     };
 
-    programs.nautilus-open-any-terminal.enable = true;
-
     environment = {
       pathsToLink = [
         "/share/thumbnailers"
-        "/share/nautilus-python/extensions"
       ];
       systemPackages = with pkgs; [
         # keep-sorted start
-        file-roller # archive manager (just use ouch on cli)
-        gnome-calculator
+        galculator
         gnome-font-viewer
         gnome-logs
-        gnome-text-editor
         gparted # partition manager
         imv # image viewer
-        nautilus
-        nautilus-python
+        mousepad
+        thunarWithPlugins
+        xarchiver
         # keep-sorted end
       ];
-      sessionVariables = {
-        # The upstream terminal-extension module exposes only nautilus-python here,
-        # hiding every other extension linked into the system profile.
-        # Follow the active generation even when the desktop session predates a switch.
-        NAUTILUS_4_EXTENSION_DIR = lib.mkForce "/run/current-system/sw/lib/nautilus/extensions-4";
-      };
     };
 
-    stylix = {
-      overlays.enable = true;
-      targets = {
-        gnome-text-editor.enable = true;
-        gtksourceview.enable = true;
-      };
-    };
+    stylix.overlays.enable = true;
   };
 
   home-manager = {
@@ -52,8 +46,6 @@
     programs.zathura.enable = true;
 
     stylix.targets = {
-      gnome-text-editor.enable = true;
-      gtksourceview.enable = true;
       mpv.enable = true;
       zathura.enable = true;
     };
@@ -67,14 +59,14 @@
       in {
         # keep-sorted start
         "application/pdf" = "org.pwmt.zathura.desktop";
-        "application/zip" = "org.gnome.FileRoller.desktop";
+        "application/zip" = "xarchiver.desktop";
         "audio/flac" = audioPlayer;
         "image/gif" = imageViewer;
         "image/jpeg" = imageViewer;
         "image/png" = imageViewer;
         "image/webp" = imageViewer;
-        "inode/directory" = "org.gnome.Nautilus.desktop";
-        "text/plain" = "org.gnome.TextEditor.desktop";
+        "inode/directory" = "thunar.desktop";
+        "text/plain" = "org.xfce.mousepad.desktop";
         "video/mov" = videoPlayer;
         "video/mp4" = videoPlayer;
         # keep-sorted end

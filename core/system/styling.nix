@@ -287,8 +287,8 @@ in {
 
     # Stylix switches its recommended Qt style to breeze on the kde platform,
     # but breeze (the style plugin) is not installed. Stay on kvantum so the
-    # Base16Kvantum theme keeps being generated and widget apps like dolphin
-    # keep their current dark look.
+    # Base16Kvantum theme keeps being generated and Qt widget apps keep their
+    # current dark look.
     qt.style.name = lib.mkForce "kvantum";
 
     home.pointerCursor.enable = true;

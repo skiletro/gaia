@@ -3,7 +3,7 @@
   nixos = {pkgs, ...}: {
     services.flatpak.enable = true;
 
-    environment.systemPackages = [pkgs.bazaar];
+    environment.systemPackages = [pkgs.kdePackages.discover];
   };
 
   home-manager.stylix.targets.gtk.flatpakSupport.enable = true;

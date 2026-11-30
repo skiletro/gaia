@@ -8,7 +8,7 @@
           "SUPER,Space,spawn,vicinae toggle"
           "NONE,XF86Search,spawn,vicinae toggle"
           "SUPER,F,spawn,helium"
-          "SUPER,E,spawn,nautilus --new-window"
+          "SUPER,E,spawn,thunar --window"
           "SUPER,P,spawn,vicinae deeplink vicinae://launch/@leonkohli/vicinae-extension-process-manager-0/processes"
           "SUPER+SHIFT,P,spawn,vicinae deeplink vicinae://launch/power"
           "SUPER,U,spawn,vicinae deeplink 'vicinae://launch/@skifli/vicinae-extension-protonvpn-0'"

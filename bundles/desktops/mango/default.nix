@@ -53,7 +53,7 @@ in {
 
     services.udiskie = {
       enable = true;
-      settings.program_options.file_manager = lib.getExe pkgs.nautilus;
+      settings.program_options.file_manager = lib.getExe pkgs.thunar;
     };
 
     systemd.user.services.wl-clip-persist = {
