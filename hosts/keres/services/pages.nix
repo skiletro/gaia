@@ -6,7 +6,6 @@
 {
   nixos = {
     config,
-    inputs',
     lib,
     pkgs,
     keresDomain,
@@ -16,7 +15,7 @@
     stateDir = "/var/lib/git-pages";
     dataDir = "${stateDir}/data";
     forgejoUrl = "http://127.0.0.1:${toString config.services.forgejo.settings.server.HTTP_PORT}";
-    gitPages = inputs'.git-pages.packages.default;
+    gitPages = pkgs.git-pages;
 
     # Offline registration: `forgejo forgejo-cli actions register --name keres --secret <token>`.
     # The uuid is public; the 40-character secret is the runner token and lives in sops.
