@@ -17,6 +17,11 @@
     hardware.asahi = {
       enable = true;
       extractPeripheralFirmware = true;
+      avd = {
+        enable = true;
+        vaapi-support = true;
+        codecs = ["all"];
+      };
       peripheralFirmwareDirectory = pkgs.requireFile {
         name = "vendorfw";
         hashMode = "recursive";
@@ -31,6 +36,25 @@
     services.udev.extraRules = ''
       ACTION=="add", SUBSYSTEM=="backlight", RUN+="${pkgs.coreutils}/bin/chgrp video %S/class/backlight/%k/brightness", RUN+="${pkgs.coreutils}/bin/chmod g+w %S/class/backlight/%k/brightness"
     '';
+
+    # Asahi power defaults: PCIe L1.1/L1.2 substates where both ends support
+    # them, and no top-clock floor for realtime threads. Kept before sysinit
+    # so power-profiles-daemon's profile handlers see these as the baseline.
+    systemd.services.asahi-power-defaults = {
+      description = "Apple silicon power defaults";
+      wantedBy = ["sysinit.target"];
+      before = ["sysinit.target" "shutdown.target"];
+      conflicts = ["shutdown.target"];
+      unitConfig.DefaultDependencies = false;
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+      };
+      script = ''
+        echo powersupersave > /sys/module/pcie_aspm/parameters/policy || true
+        ${pkgs.procps}/bin/sysctl -q -w kernel.sched_util_clamp_min_rt_default=0
+      '';
+    };
 
     networking.networkmanager = {
       enable = lib.mkForce true;
