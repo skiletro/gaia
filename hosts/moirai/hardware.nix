@@ -66,6 +66,11 @@
         options hid_apple iso_layout=1
       '';
       loader.efi.canTouchEfiVariables = lib.mkForce false;
+      # The 476 MiB ESP also holds the Asahi boot chain (~128 MiB). The
+      # limine installer copies a new generation's kernel + initrd (~95 MiB)
+      # before pruning old ones, so 2 retained generations peak at ~285 MiB
+      # of kernels; 3 would peak at ~380 MiB and ENOSPC on a kernel bump.
+      loader.limine.maxGenerations = lib.mkForce 2;
       initrd = {
         availableKernelModules = ["usb_storage"];
         kernelModules = [];
