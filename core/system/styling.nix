@@ -153,6 +153,20 @@ in {
         "b"
       ]);
 
+    # adw-gtk3 aliases theme_selected_{bg,fg}_color to the opaque accent pair.
+    # Widgets that paint selection themselves (Thunar's icon and list views)
+    # combine that background with the theme's normal view text color, leaving
+    # base05 on base0D. Use the same 25% accent over base00 that adw-gtk3
+    # derives for `.view:selected`, so those widgets get base05 on a dark
+    # selection instead.
+    selectionBackground = let
+      channel = color:
+        toString (builtins.div (
+            3 * lib.toInt colors."base00-rgb-${color}" + lib.toInt colors."base0D-rgb-${color}" + 2
+          )
+          4);
+    in "${channel "r"},${channel "g"},${channel "b"}";
+
     mkColorMapping = num: let
       hex = "base0${lib.toHexString num}";
     in {
@@ -269,6 +283,11 @@ in {
     };
 
     stylix.targets.gtk.extraCss = ''
+      @define-color theme_selected_bg_color rgb(${selectionBackground});
+      @define-color theme_selected_fg_color #${colors.base05-hex};
+      @define-color theme_unfocused_selected_bg_color rgb(${selectionBackground});
+      @define-color theme_unfocused_selected_fg_color #${colors.base05-hex};
+
       window.background,
       window.csd,
       window.csd decoration,
@@ -285,11 +304,13 @@ in {
     # color scheme file to every Qt app at the QPA level.
     stylix.targets.qt.platform = "kde";
 
-    # Stylix switches its recommended Qt style to breeze on the kde platform,
-    # but breeze (the style plugin) is not installed. Stay on kvantum so the
-    # Base16Kvantum theme keeps being generated and Qt widget apps keep their
-    # current dark look.
-    qt.style.name = lib.mkForce "kvantum";
+    # Use Breeze so widget chrome and selection states come from the KDE
+    # palette above. Kvantum's Base16 theme hardcodes its item-view selection
+    # to base04 and leaves the text color to the palette, which makes
+    # selected rows in Dolphin's places sidebar unreadable (light text on a
+    # muted light background). Home Manager installs kdePackages.breeze for
+    # this style automatically.
+    qt.style.name = "breeze";
 
     home.pointerCursor.enable = true;
 
@@ -302,7 +323,7 @@ in {
     # setting, falling back to Breeze when it is missing. Stylix does not write
     # an [Icons] section, so append one derived from stylix's icon theme.
     # widgetStyle is read by the KDE platform theme and KStyleManager to pick
-    # the widget style; keep it on kvantum for the same reason as above.
+    # the widget style; keep it on Breeze to match qt.style.name.
     # Some apps (kdeconnect's KCM) take their palette from the [Colors:*]
     # groups embedded in kdeglobals itself instead of resolving the color
     # scheme file by name, so append the scheme values here as well.
@@ -310,7 +331,7 @@ in {
       "kdeglobals".text =
         builtins.readFile "${stylixKdeConfig}/kdeglobals"
         + "\n[Icons]\nTheme=${config.stylix.icons.dark}\n"
-        + "\n[KDE]\nwidgetStyle=kvantum\n"
+        + "\n[KDE]\nwidgetStyle=Breeze\n"
         + "\n"
         + formatConfig colorscheme
         + "\n";
