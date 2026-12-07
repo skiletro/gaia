@@ -51,12 +51,12 @@
   };
   romm = {
     pname = "romm";
-    version = "5.4.1";
+    version = "5.5.1";
     src = dockerTools.pullImage {
       imageName = "rommapp/romm";
-      imageDigest = "sha256:8677fb7b81b1d3db20b849e989a1dadc2a11159e51eb34a2acdcb01102274edf";
-      sha256 = "sha256-YvsbmurlBj3p6fRfq1adlZQ0MI3+aVAf1ZUYegNrOvw=";
-      finalImageTag = "5.4.1";
+      imageDigest = "sha256:9cf791699654b73f94de5bb4d2433561023f2038738e9b484fe531a54980264b";
+      sha256 = "sha256-fqWFO7p2x+jUlqkmyfTHe/H7QtjnMLRJ6E432KKngWc=";
+      finalImageTag = "5.5.1";
       os = "linux";
       arch = "arm64";
     };
