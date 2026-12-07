@@ -47,6 +47,7 @@
       whatsapp.enable = true;
       yazi.enable = true;
       zellij.enable = true;
+      zmk.enable = true;
       zoxide.enable = true;
       # keep-sorted end
     };

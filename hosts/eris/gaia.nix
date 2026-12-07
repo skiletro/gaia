@@ -65,6 +65,7 @@
       yazi.enable = true;
       zed.enable = true;
       zellij.enable = true;
+      zmk.enable = true;
       zoxide.enable = true;
       # keep-sorted end
     };
