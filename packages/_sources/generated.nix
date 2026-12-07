@@ -16,15 +16,15 @@
   };
   broadcast-box = {
     pname = "broadcast-box";
-    version = "12231bcc35c8619a92ffdb25875f6bf1339603db";
+    version = "3ba37a33ccba6269933f6808a71578f7c011c665";
     src = fetchFromGitHub {
       owner = "Glimesh";
       repo = "broadcast-box";
-      rev = "12231bcc35c8619a92ffdb25875f6bf1339603db";
+      rev = "3ba37a33ccba6269933f6808a71578f7c011c665";
       fetchSubmodules = false;
-      sha256 = "sha256-qxenx5Pa07pcWDTk+nGufRdByIzeFsmuvZzwjQQNlhc=";
+      sha256 = "sha256-4EWlISEPMa1C3RYyulQUbJX6NClaUujNbYUjgXbG/nA=";
     };
-    date = "2026-11-24";
+    date = "2026-12-01";
   };
   maloja = {
     pname = "maloja";

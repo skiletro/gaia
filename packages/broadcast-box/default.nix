@@ -22,7 +22,7 @@
 in
   buildGoModule {
     inherit pname version src;
-    vendorHash = "sha256-mDybnoA27fCnaua3prep9pm1RoiifUTpKqeTaMRVdcE=";
+    vendorHash = "sha256-1Tk9l5zXLtcYglib6IkEcRQW4C29lp0N7vh4OpYHFHg=";
     proxyVendor = true;
     subPackages = ["."];
 
