@@ -9,6 +9,7 @@
       emulation.enable = true;
       fonts.enable = true;
       greeter.enable = true;
+      qmkzmk.enable = true;
       # keep-sorted end
     };
     services = {
@@ -47,7 +48,6 @@
       whatsapp.enable = true;
       yazi.enable = true;
       zellij.enable = true;
-      zmk.enable = true;
       zoxide.enable = true;
       # keep-sorted end
     };

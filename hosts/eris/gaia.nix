@@ -8,6 +8,7 @@
       emulation.enable = true;
       fonts.enable = true;
       greeter.enable = true;
+      qmkzmk.enable = true;
       virtualisation.enable = true;
       # keep-sorted end
     };
@@ -55,7 +56,6 @@
       steam.enable = true;
       suite.enable = true;
       term-utils.enable = true;
-      vial.enable = true;
       vicinae.enable = true;
       vrc-utils.enable = true;
       wakatime.enable = true;
@@ -65,7 +65,6 @@
       yazi.enable = true;
       zed.enable = true;
       zellij.enable = true;
-      zmk.enable = true;
       zoxide.enable = true;
       # keep-sorted end
     };
