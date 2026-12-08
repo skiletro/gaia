@@ -14,6 +14,7 @@
       rm -f $out/share/wayland-sessions/mango.desktop
     '';
   });
+  luciole = inputs'.luciole.packages.default;
 in {
   requires = [
     "programs.rio"
@@ -53,7 +54,7 @@ in {
 
     services.udiskie = {
       enable = true;
-      settings.program_options.file_manager = lib.getExe pkgs.thunar;
+      settings.program_options.file_manager = lib.getExe luciole;
     };
 
     systemd.user.services.wl-clip-persist = {

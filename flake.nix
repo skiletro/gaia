@@ -38,6 +38,11 @@
 
     import-tree.url = "github:vic/import-tree";
 
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     mango = {
       url = "github:mangowm/mango";
       inputs = {

@@ -1,5 +1,11 @@
-{lib, ...}: {
-  nixos = {pkgs, ...}: {
+{
+  lib,
+  inputs',
+  ...
+}: {
+  nixos = {pkgs, ...}: let
+    luciole = inputs'.luciole.packages.default;
+  in {
     xdg.portal = {
       enable = true;
       wlr = {
@@ -11,6 +17,7 @@
       };
       xdgOpenUsePortal = false;
       extraPortals = with pkgs; [
+        luciole
         xdg-desktop-portal-gtk
         xdg-desktop-portal-gnome
       ];
@@ -18,6 +25,7 @@
         common = {
           # Defaults https://mangowm.github.io/docs/configuration/xdg-portals
           default = ["gtk"];
+          "org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
           "org.freedesktop.impl.portal.ScreenCast" = "wlr";
           "org.freedesktop.impl.portal.Screenshot" = "wlr";
           "org.freedesktop.impl.portal.Secret" = "gnome-keyring";

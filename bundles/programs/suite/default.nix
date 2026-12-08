@@ -1,47 +1,98 @@
-_: {
-  nixos = {pkgs, ...}: let
-    thunarArchivePlugin = pkgs.thunar-archive-plugin.overrideAttrs (old: {
-      postInstall =
-        (old.postInstall or "")
-        + ''
-          install -Dm755 ${pkgs.xarchiver}/libexec/thunar-archive-plugin/xarchiver.tap \
-            $out/libexec/thunar-archive-plugin/xarchiver.tap
-        '';
-    });
-
-    thunarWithPlugins = pkgs.thunar.override {
-      thunarPlugins = [thunarArchivePlugin];
-    };
-  in {
+{
+  inputs,
+  inputs',
+  ...
+}: let
+  luciole = inputs'.luciole.packages.default;
+in {
+  nixos = {pkgs, ...}: {
     services = {
       gnome.gnome-keyring.enable = true;
       gvfs.enable = true;
-      tumbler.enable = true;
       udisks2.enable = true;
     };
 
-    environment = {
-      pathsToLink = [
-        "/share/thumbnailers"
-      ];
-      systemPackages = with pkgs; [
-        # keep-sorted start
-        galculator
-        gnome-font-viewer
-        gnome-logs
-        gparted # partition manager
-        imv # image viewer
-        mousepad
-        thunarWithPlugins
-        xarchiver
-        # keep-sorted end
-      ];
-    };
+    environment.systemPackages = with pkgs; [
+      # keep-sorted start
+      galculator
+      gnome-font-viewer
+      gnome-logs
+      gparted # partition manager
+      imv # image viewer
+      luciole # file manager
+      mousepad
+      xarchiver
+      # keep-sorted end
+    ];
 
     stylix.overlays.enable = true;
   };
 
   home-manager = {
+    config,
+    pkgs,
+    ...
+  }: let
+    # Luciole's Material roles mapped onto the stylix base16 scheme the same
+    # way stylix's Noctalia target maps its palette.
+    palette = with config.lib.stylix.colors.withHashtag; {
+      primary = base0D;
+      on_primary = base00;
+      primary_container = base02;
+      on_primary_container = base05;
+
+      secondary = base0E;
+      on_secondary = base00;
+      secondary_container = base02;
+      on_secondary_container = base05;
+
+      tertiary = base0C;
+      on_tertiary = base00;
+      tertiary_container = base02;
+      on_tertiary_container = base05;
+
+      error = base08;
+      on_error = base00;
+      error_container = base02;
+      on_error_container = base05;
+
+      surface = base00;
+      surface_container_low = base01;
+      surface_container = base01;
+      surface_container_high = base02;
+      surface_container_highest = base02;
+      on_surface = base05;
+      on_surface_variant = base04;
+      outline_variant = base03;
+
+      hover = base0C;
+      on_hover = base00;
+
+      shadow = base00;
+      scrim = base00;
+    };
+  in {
+    imports = [inputs.luciole.homeModules.default];
+
+    programs.luciole = {
+      enable = true;
+      package = luciole;
+      settings = {
+        browser = {
+          always_show_tab_bar = false;
+          corner_radius_scale = 0.0;
+          show_preview = false;
+          show_sidebar = true;
+          view_mode = "grid";
+        };
+      };
+    };
+
+    xdg.configFile."luciole/colors.toml".source = (pkgs.formats.toml {}).generate "luciole-colors.toml" {
+      colors = palette;
+      ${config.stylix.polarity} = palette;
+    };
+
     programs.mpv.enable = true;
     programs.zathura.enable = true;
 
@@ -65,7 +116,7 @@ _: {
         "image/jpeg" = imageViewer;
         "image/png" = imageViewer;
         "image/webp" = imageViewer;
-        "inode/directory" = "thunar.desktop";
+        "inode/directory" = "dev.noctalia.luciole.desktop";
         "text/plain" = "org.xfce.mousepad.desktop";
         "video/mov" = videoPlayer;
         "video/mp4" = videoPlayer;

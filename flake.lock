@@ -415,6 +415,26 @@
         "type": "github"
       }
     },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796748539,
+        "narHash": "sha256-H0DALPoz6L4poHiaal5Za0KfWXjPW/si3GZyvLy20sQ=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "9af3520632a175e490db8c12ebf1ec8e30d5ced4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "type": "github"
+      }
+    },
     "mango": {
       "inputs": {
         "flake-parts": [
@@ -751,6 +771,7 @@
         "helium": "helium",
         "home-manager": "home-manager_2",
         "import-tree": "import-tree",
+        "luciole": "luciole",
         "mango": "mango",
         "nixcord": "nixcord",
         "nixos-apple-silicon": "nixos-apple-silicon",
