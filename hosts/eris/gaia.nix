@@ -1,7 +1,7 @@
 {
   gaia = {
     device.type = "desktop";
-    desktops.mango.enable = true;
+    desktops.umbriel.enable = true;
     system = {
       # keep-sorted start
       bluetooth.enable = true;
@@ -20,7 +20,6 @@
       kdeconnect.enable = true;
       noctalia.enable = true;
       printing.enable = true;
-      sunshine.enable = true;
       syncthing.enable = true;
       tailscale.enable = true;
       wireguard.enable = true;
