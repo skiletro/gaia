@@ -24,7 +24,8 @@
         # Mango draws no title bars.
         title_bar = {
           mode = "off";
-          font = font 12;
+          font = font 10;
+          title_align = "center";
         };
 
         tab_bar = {

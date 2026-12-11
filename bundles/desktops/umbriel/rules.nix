@@ -4,7 +4,7 @@
       # Title bars only in the stacking layout; other layouts stay frameless.
       {
         match.layout = "stacking";
-        title_bar = "on";
+        title_bar = "negotiated";
       }
 
       # VRR only while a window is fullscreen; output rules leave VRR off.
