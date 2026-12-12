@@ -24,8 +24,9 @@
         '';
       };
       extraCompatPackages = with pkgs; [
-        proton-cachyos_x86_64_v3 # from chaotic
+        proton-cachyos-bin_x86_64_v3 # from chaotic
         steam-play-none # Allows you to run a game without Proton if it is otherwise forced.
+        proton-ge-bin
       ];
       extest.enable = true;
       protontricks.enable = true;
