@@ -17,7 +17,10 @@
         // lib.optionalAttrs (monitor.scale != null) {inherit (monitor) scale;}
         // lib.optionalAttrs (monitor.position != null) {
           position = [monitor.position.x monitor.position.y];
-        });
+        }
+        // lib.optionalAttrs monitor.vrr {vrr = "fullscreen";}
+        // lib.optionalAttrs monitor.hdr {hdr = "on";}
+        // lib.optionalAttrs (monitor.sdrWhiteNits != null) {sdr_white = monitor.sdrWhiteNits;});
   in
     lib.mapAttrs' renderOutput config.gaia.device.monitors;
 }

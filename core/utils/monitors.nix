@@ -46,6 +46,21 @@ in {
           default = null;
           description = "Position in logical pixels; null uses compositor placement.";
         };
+        vrr = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Enable variable refresh rate while a fullscreen window is on the output.";
+        };
+        hdr = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Enable HDR on the output.";
+        };
+        sdrWhiteNits = mkOption {
+          type = types.nullOr (types.numbers.between 80 1000);
+          default = null;
+          description = "Reference white for SDR content composited into HDR, in cd/m²; null leaves it to the desktop environment.";
+        };
       };
     });
   };
