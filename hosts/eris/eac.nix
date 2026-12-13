@@ -2,9 +2,8 @@
 #
 # Declaratively covered here: the CachyOS-signed systemd-boot + kernel,
 # lockdown + sig_enforce and the easyanticheat_eos service on every
-# boot, and the depmod metadata Nyx's Arch-style module tree lacks. Two
-# things are runtime-only; redo them after a firmware reset or on a
-# fresh install:
+# boot. Two things are runtime-only; redo them after a firmware reset or
+# on a fresh install:
 #
 # 1) Secure Boot enrollment (one-time, physical access):
 #      firmware: enable TPM/fTPM and IOMMU, then clear the PK (Setup Mode)
@@ -107,28 +106,12 @@
       }
     ];
 
-    # Nyx's repack ships the CachyOS module tree Arch-style: no depmod
-    # metadata, because Arch generates it via pacman hooks. nixpkgs'
-    # module aggregator only regenerates metadata when extraModulePackages
-    # force a real merge, and eris has none, so the stock tree is
-    # kmod-unresolvable and the initrd module closure fails on its very
-    # first entry. Rebuild the indexes next to the pristine kernel tree;
-    # the kernel itself stays the nyx-cache binary untouched.
-    system.modulesTree = let
-      kernel = config.boot.kernelPackages.kernel;
-    in
-      lib.mkForce ([
-          (pkgs.runCommand "cachyos-eac-module-metadata-${kernel.version}" {
-              nativeBuildInputs = [pkgs.kmod];
-            } ''
-              mkdir -p "$out/lib/modules/${kernel.modDirVersion}"
-              for entry in "${kernel}/lib/modules/${kernel.modDirVersion}"/*; do
-                ln -s "$entry" "$out/lib/modules/${kernel.modDirVersion}/$(basename "$entry")"
-              done
-              depmod -b "$out" -a "${kernel.modDirVersion}"
-            '')
-        ]
-        ++ config.boot.extraModulePackages);
+    # The nyx-cache kernel ships depmod metadata in its `modules` output
+    # (unlike older repacks, whose Arch-style tree had none), so the
+    # stock system.modulesTree resolves in makeModulesClosure. The kernel
+    # default output carries only bzImage, hence anything that reads the
+    # module tree must use lib.getOutput "modules" rather than the
+    # package itself.
 
     # easyanticheat_eos: an abstract-namespace socket that an
     # EAC-protected game connects to; systemd then starts the service
