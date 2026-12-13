@@ -14,26 +14,14 @@
       sha256 = "sha256-43x69iZaxKCvbVe8ZehhCad22ZZug0MzRVf2PaSCUW8=";
     };
   };
-  broadcast-box = {
-    pname = "broadcast-box";
-    version = "3ba37a33ccba6269933f6808a71578f7c011c665";
-    src = fetchFromGitHub {
-      owner = "Glimesh";
-      repo = "broadcast-box";
-      rev = "3ba37a33ccba6269933f6808a71578f7c011c665";
-      fetchSubmodules = false;
-      sha256 = "sha256-4EWlISEPMa1C3RYyulQUbJX6NClaUujNbYUjgXbG/nA=";
-    };
-    date = "2026-12-01";
-  };
   maloja = {
     pname = "maloja";
-    version = "3.2.11";
+    version = "3.2.12";
     src = dockerTools.pullImage {
       imageName = "krateng/maloja";
-      imageDigest = "sha256:806df62b16d36e207ee66b037ebbad6d4910254e6735ac0224208e2c7ae18873";
-      sha256 = "sha256-LXThcMOtDOIGG4iBInp91blR6flh3XpkipDGBP/4n5g=";
-      finalImageTag = "3.2.11";
+      imageDigest = "sha256:ee3898b0b4e820a3153a27e08fa8e4a6d697b6d1b54b28339c57912942e59a40";
+      sha256 = "sha256-y6TmuD9YrCQepty35USG00jYAGbxxBYKhXZR66xgPbw=";
+      finalImageTag = "3.2.12";
       os = "linux";
       arch = "arm64";
     };
@@ -51,28 +39,28 @@
   };
   romm = {
     pname = "romm";
-    version = "5.5.1";
+    version = "5.5.2";
     src = dockerTools.pullImage {
       imageName = "rommapp/romm";
-      imageDigest = "sha256:9cf791699654b73f94de5bb4d2433561023f2038738e9b484fe531a54980264b";
-      sha256 = "sha256-fqWFO7p2x+jUlqkmyfTHe/H7QtjnMLRJ6E432KKngWc=";
-      finalImageTag = "5.5.1";
+      imageDigest = "sha256:2a25d29b01e74189b6d64565a9a71ca4c5bd578a2acf45abdc13477599da7076";
+      sha256 = "sha256-StvDo/Efjie2MouNhYMfWZHPrIQTZMavckdfwFBw94A=";
+      finalImageTag = "5.5.2";
       os = "linux";
       arch = "arm64";
     };
   };
   romp = {
     pname = "romp";
-    version = "v0.22.0";
+    version = "v0.24.0";
     src = fetchFromGitHub {
       owner = "RompEmu";
       repo = "RomP";
-      rev = "v0.22.0";
+      rev = "v0.24.0";
       fetchSubmodules = false;
-      sha256 = "sha256-ifXdZ42UztvcAHJhlkBpWT9ou+iHBG/AuAFhj9kQJiQ=";
+      sha256 = "sha256-giGD5O7wCGFsHeiBhw/OMPgE0YJSNzEvdtWC1lDGS4k=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-ifXdZ42UztvcAHJhlkBpWT9ou+iHBG_AuAFhj9kQJiQ=/Cargo.lock";
+      lockFile = ./. + "/sha256-giGD5O7wCGFsHeiBhw_OMPgE0YJSNzEvdtWC1lDGS4k=/Cargo.lock";
       outputHashes = {
         
       };

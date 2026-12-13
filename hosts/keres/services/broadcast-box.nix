@@ -2,7 +2,7 @@
 # Dependencies: Caddy reverse proxy; sops-nix secret provisioning
 # Data location:
 #   Persistent state and working directory: /var/lib/broadcast-box
-{self', ...}: {
+{
   nixos = {
     config,
     mkCaddyProxy,
@@ -15,7 +15,6 @@
 
     services.broadcast-box = {
       enable = true;
-      package = self'.packages.broadcast-box;
       web = {
         host = "127.0.0.1";
         inherit port;

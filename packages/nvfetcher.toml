@@ -2,10 +2,6 @@
 fetch.url = "https://github.com/samuelngs/apple-emoji-linux/releases/download/$ver/AppleColorEmoji-Linux.ttf"
 src.github = "samuelngs/apple-emoji-linux"
 
-[broadcast-box]
-fetch.github = "Glimesh/broadcast-box"
-src.git = "https://github.com/Glimesh/broadcast-box.git"
-
 [maloja]
 docker.arch = "arm64"
 docker.os = "linux"

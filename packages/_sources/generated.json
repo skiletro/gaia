@@ -14,27 +14,6 @@
         },
         "version": "macos-26-20260722-484daf4e"
     },
-    "broadcast-box": {
-        "cargoLock": null,
-        "date": "2026-12-01",
-        "extract": null,
-        "name": "broadcast-box",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "deepClone": false,
-            "fetchSubmodules": false,
-            "leaveDotGit": false,
-            "name": null,
-            "owner": "Glimesh",
-            "repo": "broadcast-box",
-            "rev": "3ba37a33ccba6269933f6808a71578f7c011c665",
-            "sha256": "sha256-4EWlISEPMa1C3RYyulQUbJX6NClaUujNbYUjgXbG/nA=",
-            "sparseCheckout": [],
-            "type": "github"
-        },
-        "version": "3ba37a33ccba6269933f6808a71578f7c011c665"
-    },
     "maloja": {
         "cargoLock": null,
         "date": null,
@@ -46,14 +25,14 @@
             "arch": "arm64",
             "finalImageName": null,
             "finalImageTag": null,
-            "imageDigest": "sha256:806df62b16d36e207ee66b037ebbad6d4910254e6735ac0224208e2c7ae18873",
+            "imageDigest": "sha256:ee3898b0b4e820a3153a27e08fa8e4a6d697b6d1b54b28339c57912942e59a40",
             "imageName": "krateng/maloja",
-            "imageTag": "3.2.11",
+            "imageTag": "3.2.12",
             "os": "linux",
-            "sha256": "sha256-LXThcMOtDOIGG4iBInp91blR6flh3XpkipDGBP/4n5g=",
+            "sha256": "sha256-y6TmuD9YrCQepty35USG00jYAGbxxBYKhXZR66xgPbw=",
             "tlsVerify": null
         },
-        "version": "3.2.11"
+        "version": "3.2.12"
     },
     "modern-minimal-ui-sounds": {
         "cargoLock": null,
@@ -87,19 +66,19 @@
             "arch": "arm64",
             "finalImageName": null,
             "finalImageTag": null,
-            "imageDigest": "sha256:9cf791699654b73f94de5bb4d2433561023f2038738e9b484fe531a54980264b",
+            "imageDigest": "sha256:2a25d29b01e74189b6d64565a9a71ca4c5bd578a2acf45abdc13477599da7076",
             "imageName": "rommapp/romm",
-            "imageTag": "5.5.1",
+            "imageTag": "5.5.2",
             "os": "linux",
-            "sha256": "sha256-fqWFO7p2x+jUlqkmyfTHe/H7QtjnMLRJ6E432KKngWc=",
+            "sha256": "sha256-StvDo/Efjie2MouNhYMfWZHPrIQTZMavckdfwFBw94A=",
             "tlsVerify": null
         },
-        "version": "5.5.1"
+        "version": "5.5.2"
     },
     "romp": {
         "cargoLock": {
             "Cargo.lock": [
-                "sha256-ifXdZ42UztvcAHJhlkBpWT9ou+iHBG_AuAFhj9kQJiQ=/Cargo.lock",
+                "sha256-giGD5O7wCGFsHeiBhw_OMPgE0YJSNzEvdtWC1lDGS4k=/Cargo.lock",
                 {}
             ]
         },
@@ -115,11 +94,11 @@
             "name": null,
             "owner": "RompEmu",
             "repo": "RomP",
-            "rev": "v0.22.0",
-            "sha256": "sha256-ifXdZ42UztvcAHJhlkBpWT9ou+iHBG/AuAFhj9kQJiQ=",
+            "rev": "v0.24.0",
+            "sha256": "sha256-giGD5O7wCGFsHeiBhw/OMPgE0YJSNzEvdtWC1lDGS4k=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v0.22.0"
+        "version": "v0.24.0"
     }
 }
