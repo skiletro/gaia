@@ -2,9 +2,7 @@
   inputs,
   inputs',
   ...
-}: let
-  luciole = inputs'.luciole.packages.default;
-in {
+}: {
   nixos = {pkgs, ...}: {
     services = {
       gnome.gnome-keyring.enable = true;
@@ -74,53 +72,57 @@ in {
   in {
     imports = [inputs.luciole.homeModules.default];
 
-    programs.luciole = {
-      enable = true;
-      package = luciole;
-      settings = {
-        browser = {
-          always_show_tab_bar = false;
-          corner_radius_scale = 0.0;
-          show_preview = false;
-          show_sidebar = true;
-          view_mode = "grid";
+    programs = {
+      luciole = {
+        enable = true;
+        package = inputs'.luciole.packages.default;
+        settings = {
+          browser = {
+            always_show_tab_bar = false;
+            corner_radius_scale = 0.0;
+            show_preview = false;
+            show_sidebar = true;
+            view_mode = "grid";
+          };
         };
       };
-    };
 
-    xdg.configFile."luciole/colors.toml".source = (pkgs.formats.toml {}).generate "luciole-colors.toml" {
-      colors = palette;
-      ${config.stylix.polarity} = palette;
+      mpv.enable = true;
+      zathura.enable = true;
     };
-
-    programs.mpv.enable = true;
-    programs.zathura.enable = true;
 
     stylix.targets = {
       mpv.enable = true;
       zathura.enable = true;
     };
 
-    xdg.mimeApps = {
-      enable = true;
-      defaultApplications = let
-        imageViewer = "imv.desktop";
-        videoPlayer = "mpv.desktop";
-        audioPlayer = "mpv.desktop";
-      in {
-        # keep-sorted start
-        "application/pdf" = "org.pwmt.zathura.desktop";
-        "application/zip" = "xarchiver.desktop";
-        "audio/flac" = audioPlayer;
-        "image/gif" = imageViewer;
-        "image/jpeg" = imageViewer;
-        "image/png" = imageViewer;
-        "image/webp" = imageViewer;
-        "inode/directory" = "dev.noctalia.luciole.desktop";
-        "text/plain" = "org.xfce.mousepad.desktop";
-        "video/mov" = videoPlayer;
-        "video/mp4" = videoPlayer;
-        # keep-sorted end
+    xdg = {
+      configFile."luciole/colors.toml".source = (pkgs.formats.toml {}).generate "luciole-colors.toml" {
+        colors = palette;
+        ${config.stylix.polarity} = palette;
+      };
+
+      mimeApps = {
+        enable = true;
+        defaultApplications = let
+          imageViewer = "imv.desktop";
+          videoPlayer = "mpv.desktop";
+          audioPlayer = "mpv.desktop";
+        in {
+          # keep-sorted start
+          "application/pdf" = "org.pwmt.zathura.desktop";
+          "application/zip" = "xarchiver.desktop";
+          "audio/flac" = audioPlayer;
+          "image/gif" = imageViewer;
+          "image/jpeg" = imageViewer;
+          "image/png" = imageViewer;
+          "image/webp" = imageViewer;
+          "inode/directory" = "dev.noctalia.luciole.desktop";
+          "text/plain" = "org.xfce.mousepad.desktop";
+          "video/mov" = videoPlayer;
+          "video/mp4" = videoPlayer;
+          # keep-sorted end
+        };
       };
     };
   };

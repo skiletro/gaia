@@ -38,39 +38,44 @@
     # specialisation, so this re-declares its recipe at base level: the
     # CachyOS-signed systemd-boot and kernel, the lockdown command line,
     # and the easyanticheat_eos socket service on every boot.
-    boot.loader.systemd-boot.enable = true;
-    systemd.package = pkgs.systemd_cachyos-eac;
+    boot = {
+      loader = {
+        systemd-boot = {
+          enable = true;
 
-    # The signed loader occupies EFI/BOOT/BOOTX64.EFI, which Limine also
-    # claims; only this host leaves Limine (core default stays for others).
-    boot.loader.limine.enable = lib.mkForce false;
+          # 512 MiB ESP budget: a generation costs ~80 MiB (16 MiB kernel +
+          # 64 MiB initrd), and the installer garbage-collects before writing,
+          # so five generations peak near 400 MiB with comfortable slack.
+          # Limine-era files in /boot/limine are not pruned automatically and
+          # must be removed once, by hand.
+          configurationLimit = 5;
 
-    # 512 MiB ESP budget: a generation costs ~80 MiB (16 MiB kernel +
-    # 64 MiB initrd), and the installer garbage-collects before writing,
-    # so five generations peak near 400 MiB with comfortable slack.
-    # Limine-era files in /boot/limine are not pruned automatically and
-    # must be removed once, by hand.
-    boot.loader.systemd-boot.configurationLimit = 5;
+          # sd-boot's default "keep" trusts the firmware's video mode, which
+          # this board selects wrong; "max" picks the highest available mode.
+          consoleMode = "max";
+        };
 
-    # sd-boot's default "keep" trusts the firmware's video mode, which
-    # this board selects wrong; "max" picks the highest available mode.
-    boot.loader.systemd-boot.consoleMode = "max";
+        # The signed loader occupies EFI/BOOT/BOOTX64.EFI, which Limine also
+        # claims; only this host leaves Limine (core default stays for others).
+        limine.enable = lib.mkForce false;
+      };
 
-    # Signed daily kernel: once Secure Boot is enforced, the firmware
-    # rejects unsigned NixOS-built kernels, so every generation must boot
-    # a CachyOS-signed one.
-    boot.kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
+      # Signed daily kernel: once Secure Boot is enforced, the firmware
+      # rejects unsigned NixOS-built kernels, so every generation must boot
+      # a CachyOS-signed one.
+      kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
 
-    # EAC v2 boot requirements, on the command line of every boot (what
-    # the nyx module put on its specialisation): lockdown integrity,
-    # enforced module signatures, IOMMU without passthrough, no kexec.
-    boot.kernelParams = [
-      "lockdown=integrity"
-      "module.sig_enforce=1"
-      "intel_iommu=on"
-      "iommu.passthrough=0"
-      "sysctl.kernel.kexec_load_disabled=1"
-    ];
+      # EAC v2 boot requirements, on the command line of every boot (what
+      # the nyx module put on its specialisation): lockdown integrity,
+      # enforced module signatures, IOMMU without passthrough, no kexec.
+      kernelParams = [
+        "lockdown=integrity"
+        "module.sig_enforce=1"
+        "intel_iommu=on"
+        "iommu.passthrough=0"
+        "sysctl.kernel.kexec_load_disabled=1"
+      ];
+    };
     security.lsm = lib.mkForce ["landlock" "lockdown" "yama" "integrity" "bpf"];
 
     # Fail evaluation loudly if the kernel stops meeting EAC v2.
@@ -126,32 +131,38 @@
       enable = true;
       libraries = [pkgs.systemd pkgs.stdenv.cc.cc.lib];
     };
-    # The installer (pkexec-elevated, non-sandboxed launchers) writes its
-    # binary and vendor unit drop-ins to these directories.
-    systemd.tmpfiles.rules = [
-      "d /usr/local/bin 0755 root root -"
-      "d /usr/lib/systemd/system/sockets.target.d 0755 root root -"
-    ];
-    systemd.sockets.easyanticheat_eos = {
-      wantedBy = ["sockets.target"];
-      socketConfig.ListenSequentialPacket = "@easyanticheat_eos";
-    };
-    systemd.services.easyanticheat_eos = {
-      description = "Easy Anti-Cheat (Epic Online Services)";
-      requires = ["easyanticheat_eos.socket"];
-      startLimitIntervalSec = 10;
-      startLimitBurst = 20;
-      unitConfig.ConditionPathExists = "/usr/local/bin/easyanticheat_eos";
-      environment = {
-        EAC_MODE_SERVICE = "1";
-        NIX_LD = pkgs.stdenv.cc.bintools.dynamicLinker;
-        NIX_LD_LIBRARY_PATH = lib.makeLibraryPath [pkgs.systemd pkgs.stdenv.cc.cc.lib];
+    systemd = {
+      package = pkgs.systemd_cachyos-eac;
+
+      # The installer (pkexec-elevated, non-sandboxed launchers) writes its
+      # binary and vendor unit drop-ins to these directories.
+      tmpfiles.rules = [
+        "d /usr/local/bin 0755 root root -"
+        "d /usr/lib/systemd/system/sockets.target.d 0755 root root -"
+      ];
+
+      sockets.easyanticheat_eos = {
+        wantedBy = ["sockets.target"];
+        socketConfig.ListenSequentialPacket = "@easyanticheat_eos";
       };
-      serviceConfig = {
-        ExecStart = "/usr/local/bin/easyanticheat_eos";
-        Type = "notify";
-        NonBlocking = true;
-        TimeoutStartSec = 10;
+
+      services.easyanticheat_eos = {
+        description = "Easy Anti-Cheat (Epic Online Services)";
+        requires = ["easyanticheat_eos.socket"];
+        startLimitIntervalSec = 10;
+        startLimitBurst = 20;
+        unitConfig.ConditionPathExists = "/usr/local/bin/easyanticheat_eos";
+        environment = {
+          EAC_MODE_SERVICE = "1";
+          NIX_LD = pkgs.stdenv.cc.bintools.dynamicLinker;
+          NIX_LD_LIBRARY_PATH = lib.makeLibraryPath [pkgs.systemd pkgs.stdenv.cc.cc.lib];
+        };
+        serviceConfig = {
+          ExecStart = "/usr/local/bin/easyanticheat_eos";
+          Type = "notify";
+          NonBlocking = true;
+          TimeoutStartSec = 10;
+        };
       };
     };
 

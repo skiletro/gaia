@@ -126,66 +126,70 @@
       '';
     };
   in {
-    users.groups = {
-      gitea-runner = {};
-      git-pages = {};
-    };
-    users.users = {
-      gitea-runner = {
-        isSystemUser = true;
-        group = "gitea-runner";
+    users = {
+      groups = {
+        gitea-runner = {};
+        git-pages = {};
       };
+      users = {
+        gitea-runner = {
+          isSystemUser = true;
+          group = "gitea-runner";
+        };
+        git-pages = {
+          isSystemUser = true;
+          group = "git-pages";
+        };
+      };
+    };
+
+    systemd.services = {
       git-pages = {
-        isSystemUser = true;
-        group = "git-pages";
+        description = "git-pages static site server";
+        wantedBy = ["multi-user.target"];
+        after = ["network-online.target"];
+        wants = ["network-online.target"];
+        serviceConfig = {
+          User = "git-pages";
+          Group = "git-pages";
+          WorkingDirectory = stateDir;
+          StateDirectory = "git-pages";
+          StateDirectoryMode = "0750";
+          ExecStart = "${lib.getExe gitPages} -config ${gitPagesConfig}";
+          Restart = "on-failure";
+          RestartSec = 5;
+          PrivateTmp = true;
+          NoNewPrivileges = true;
+          ProtectSystem = "strict";
+          ProtectHome = true;
+          ReadWritePaths = [stateDir];
+        };
       };
-    };
 
-    systemd.services.git-pages = {
-      description = "git-pages static site server";
-      wantedBy = ["multi-user.target"];
-      after = ["network-online.target"];
-      wants = ["network-online.target"];
-      serviceConfig = {
-        User = "git-pages";
-        Group = "git-pages";
-        WorkingDirectory = stateDir;
-        StateDirectory = "git-pages";
-        StateDirectoryMode = "0750";
-        ExecStart = "${lib.getExe gitPages} -config ${gitPagesConfig}";
-        Restart = "on-failure";
-        RestartSec = 5;
-        PrivateTmp = true;
-        NoNewPrivileges = true;
-        ProtectSystem = "strict";
-        ProtectHome = true;
-        ReadWritePaths = [stateDir];
+      git-pages-prune = {
+        description = "Prune git-pages sites whose Forgejo repository is no longer public";
+        after = ["git-pages.service" "forgejo.service" "network-online.target"];
+        wants = ["network-online.target"];
+        startAt = "daily";
+        serviceConfig = {
+          Type = "oneshot";
+          User = "git-pages";
+          Group = "git-pages";
+          StateDirectory = "git-pages";
+          StateDirectoryMode = "0750";
+          ExecStart = lib.getExe pagesPrune;
+        };
       };
-    };
 
-    systemd.services.git-pages-prune = {
-      description = "Prune git-pages sites whose Forgejo repository is no longer public";
-      after = ["git-pages.service" "forgejo.service" "network-online.target"];
-      wants = ["network-online.target"];
-      startAt = "daily";
-      serviceConfig = {
-        Type = "oneshot";
-        User = "git-pages";
-        Group = "git-pages";
-        StateDirectory = "git-pages";
-        StateDirectoryMode = "0750";
-        ExecStart = lib.getExe pagesPrune;
-      };
-    };
-
-    # Stable uid: the module default DynamicUser changes uid on restart, which
-    # would make the runner's persistent state unwritable by the next start.
-    systemd.services."forgejo-runner-keres" = {
-      after = ["forgejo.service"];
-      serviceConfig = {
-        DynamicUser = lib.mkForce false;
-        User = "gitea-runner";
-        Group = "gitea-runner";
+      # Stable uid: the module default DynamicUser changes uid on restart, which
+      # would make the runner's persistent state unwritable by the next start.
+      "forgejo-runner-keres" = {
+        after = ["forgejo.service"];
+        serviceConfig = {
+          DynamicUser = lib.mkForce false;
+          User = "gitea-runner";
+          Group = "gitea-runner";
+        };
       };
     };
 
@@ -193,59 +197,65 @@
       restartUnits = ["forgejo-runner-keres.service"];
     };
 
-    services.forgejo-runner.instances.keres = {
-      enable = true;
-      settings = {
-        runner.labels = ["native:host"];
-        server.connections.default = {
-          url = forgejoUrl;
-          uuid = runnerUuid;
+    services = {
+      forgejo-runner.instances.keres = {
+        enable = true;
+        settings = {
+          runner.labels = ["native:host"];
+          server.connections.default = {
+            url = forgejoUrl;
+            uuid = runnerUuid;
+          };
+        };
+        secrets.server.connections.default.token_url = config.sops.secrets."forgejo-runner-token".path;
+        # Defining hostPackages discards the module default, so the default
+        # toolchain that actions need is restated here alongside our additions.
+        hostPackages = [
+          pkgs.bash
+          pkgs.coreutils
+          pkgs.curl
+          pkgs.gawk
+          pkgs.gnused
+          pkgs.nodejs
+          pkgs.wget
+          config.nix.package
+          pkgs.gnutar
+          pkgs.git-pages-cli
+          pkgs.jq
+        ];
+      };
+
+      # On-demand TLS lets Caddy issue a certificate for a user subdomain only after
+      # git-pages reports that it serves that domain. The first deploy uses the apex
+      # certificate via `git-pages-cli --server`, so there is no chicken-and-egg.
+      caddy = {
+        globalConfig = ''
+          on_demand_tls {
+            permission http http://127.0.0.1:3101
+          }
+        '';
+
+        virtualHosts = {
+          "*.${subdomain}.${keresDomain}".extraConfig = ''
+            tls {
+              on_demand
+            }
+
+            encode zstd gzip
+            reverse_proxy 127.0.0.1:3100
+          '';
+
+          "${subdomain}.${keresDomain}".extraConfig = ''
+            handle / {
+              respond `Sites are served at https://<user>.${subdomain}.${keresDomain}/<repo>.` 200
+            }
+
+            handle {
+              respond "Not Found" 404
+            }
+          '';
         };
       };
-      secrets.server.connections.default.token_url = config.sops.secrets."forgejo-runner-token".path;
-      # Defining hostPackages discards the module default, so the default
-      # toolchain that actions need is restated here alongside our additions.
-      hostPackages = [
-        pkgs.bash
-        pkgs.coreutils
-        pkgs.curl
-        pkgs.gawk
-        pkgs.gnused
-        pkgs.nodejs
-        pkgs.wget
-        config.nix.package
-        pkgs.gnutar
-        pkgs.git-pages-cli
-        pkgs.jq
-      ];
     };
-
-    # On-demand TLS lets Caddy issue a certificate for a user subdomain only after
-    # git-pages reports that it serves that domain. The first deploy uses the apex
-    # certificate via `git-pages-cli --server`, so there is no chicken-and-egg.
-    services.caddy.globalConfig = ''
-      on_demand_tls {
-        permission http http://127.0.0.1:3101
-      }
-    '';
-
-    services.caddy.virtualHosts."*.${subdomain}.${keresDomain}".extraConfig = ''
-      tls {
-        on_demand
-      }
-
-      encode zstd gzip
-      reverse_proxy 127.0.0.1:3100
-    '';
-
-    services.caddy.virtualHosts."${subdomain}.${keresDomain}".extraConfig = ''
-      handle / {
-        respond `Sites are served at https://<user>.${subdomain}.${keresDomain}/<repo>.` 200
-      }
-
-      handle {
-        respond "Not Found" 404
-      }
-    '';
   };
 }

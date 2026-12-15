@@ -14,20 +14,24 @@
     ];
 
     # Boot Hardware
-    boot.initrd.availableKernelModules = [
-      # keep-sorted start
-      "ahci"
-      "nvme"
-      "sd_mod"
-      "usb_storage"
-      "usbhid"
-      "xhci_pci"
-      # keep-sorted end
-    ];
-    boot.initrd.kernelModules = [];
-    boot.kernelModules = ["kvm-amd"];
-    boot.extraModulePackages = [];
-    boot.supportedFilesystems = ["ntfs"];
+    boot = {
+      initrd = {
+        availableKernelModules = [
+          # keep-sorted start
+          "ahci"
+          "nvme"
+          "sd_mod"
+          "usb_storage"
+          "usbhid"
+          "xhci_pci"
+          # keep-sorted end
+        ];
+        kernelModules = [];
+      };
+      kernelModules = ["kvm-amd"];
+      extraModulePackages = [];
+      supportedFilesystems = ["ntfs"];
+    };
 
     services.logind.settings.Login = {
       HandlePowerKey = "ignore"; # handle at desktop level
