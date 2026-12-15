@@ -38,10 +38,7 @@
 
     import-tree.url = "github:vic/import-tree";
 
-    luciole = {
-      url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    luciole.url = "github:noctalia-dev/luciole";
 
     mango = {
       url = "github:mangowm/mango";
@@ -84,10 +81,7 @@
 
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    noctalia.url = "github:noctalia-dev/noctalia";
 
     sonora.url = "github:sonorahq/sonora/stable";
 
