@@ -1,7 +1,7 @@
 {
   gaia = {
     device.type = "laptop";
-    desktops.mango.enable = true;
+    desktops.umbriel.enable = true;
     system = {
       # keep-sorted start
       autologin.enable = true;
