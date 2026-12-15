@@ -89,7 +89,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    sonora.url = "github:sonorahq/sonora";
+    sonora.url = "github:sonorahq/sonora/stable";
 
     sops-nix = {
       url = "github:Mic92/sops-nix";
