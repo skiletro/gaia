@@ -1,20 +1,32 @@
 {
   home-manager = {
-    pkgs,
+    config,
     lib,
+    pkgs,
     ...
-  }: {
-    home.packages = [pkgs.wlopm];
-
-    wayland.windowManager.mango.autostart_sh = let
-      wlopm = lib.getExe pkgs.wlopm;
-    in ''
-      (
+  }: let
+    dpmsBounce = pkgs.writeShellApplication {
+      name = "dpms-bounce";
+      runtimeInputs = [config.programs.umbriel.package pkgs.coreutils];
+      text = ''
         sleep 1
-        ${wlopm} --off eDP-1
+        umbriel msg dpms-off eDP-1
         sleep 0.25
-        ${wlopm} --on eDP-1
-      ) &
-    '';
+        umbriel msg dpms-on eDP-1
+      '';
+    };
+  in {
+    systemd.user.services.dpms-bounce = {
+      Unit = {
+        Description = "Bounce the eDP-1 panel power after Umbriel starts";
+        After = ["graphical-session.target"];
+        PartOf = ["graphical-session.target"];
+      };
+      Service = {
+        Type = "oneshot";
+        ExecStart = lib.getExe dpmsBounce;
+      };
+      Install.WantedBy = ["graphical-session.target"];
+    };
   };
 }
