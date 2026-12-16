@@ -1,4 +1,8 @@
 {
+  nixos = {
+    environment.sessionVariables.TERMINAL = "rio";
+  };
+
   home-manager = {pkgs, ...}: {
     programs.rio = {
       enable = true;
@@ -54,5 +58,7 @@
     stylix.targets.rio.enable = true;
 
     home.packages = with pkgs; [nerd-fonts.symbols-only];
+
+    xdg.configFile."xdg-terminals.list".text = "rio.desktop\n";
   };
 }
