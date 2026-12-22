@@ -95,7 +95,7 @@
       conditions = ["[CONNECTED] == true"];
     };
     broadcastSource = config.services.broadcast-box.package.src;
-    fontSource = "${config.stylix.fonts.sansSerif.package.src}/SpaceGrotesk-2.0.0";
+    fontSource = config.stylix.fonts.sansSerif.package.src;
     themeAssets = pkgs.linkFarm "gatus-theme-assets" (
       lib.mapAttrsToList (name: source: {
         inherit name;
@@ -111,11 +111,11 @@
           path = "${broadcastSource}/LICENSE";
         }
         {
-          name = "space-grotesk.woff2";
-          path = "${fontSource}/woff2/SpaceGrotesk[wght].woff2";
+          name = "sudo-ui.woff2";
+          path = "${fontSource}/Webfonts/SudoUIVariable.woff2";
         }
         {
-          name = "space-grotesk-OFL.txt";
+          name = "sudo-OFL.txt";
           path = "${fontSource}/OFL.txt";
         }
         {
@@ -125,7 +125,7 @@
             Dashboard Icons: https://github.com/homarr-labs/dashboard-icons
             Broadcast Box favicon: https://github.com/Glimesh/broadcast-box
             Molly logo by jaim3: https://github.com/mollyim/mollyim.github.io
-            Space Grotesk by Florian Karsten: https://github.com/floriankarsten/space-grotesk
+            Sudo by Jens Kutílek: https://github.com/jenskutilek/sudo-font
             Source URLs and hashes: hosts/keres/services/gatus/logos.json in Gaia.
             License notices are served alongside these assets.
           '';

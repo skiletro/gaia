@@ -40,13 +40,13 @@
     polarity = "dark";
     fonts = {
       sansSerif = {
-        package = self'.packages.space-grotesk;
-        name = "Space Grotesk";
+        package = pkgs.sudo-font;
+        name = "Sudo UI Var";
       };
       serif = config.stylix.fonts.sansSerif; # Set serif font to the same as the sans-serif
       monospace = {
-        package = self'.packages.pragmata-pro;
-        name = "PragmataPro Mono Liga";
+        package = pkgs.sudo-font;
+        name = "Sudo Var";
       };
       emoji = {
         package = self'.packages.apple-emoji;

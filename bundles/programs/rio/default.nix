@@ -3,7 +3,12 @@
     environment.sessionVariables.TERMINAL = "rio";
   };
 
-  home-manager = {pkgs, ...}: {
+  home-manager = {
+    config,
+    lib,
+    pkgs,
+    ...
+  }: {
     programs.rio = {
       enable = true;
       # Patched to only show the quit confirmation when a foreground process
@@ -18,6 +23,22 @@
           mode = "Plain";
           use-split = false;
         };
+
+        # Rio passes fontconfig's variable-font named-instance indices
+        # (e.g. 393216) to FreeType as face indices, which fails to load.
+        # Loading Stylix font packages directly makes Rio use face index 0.
+        fonts.additional-dirs =
+          lib.unique (map (package: "${package}/share/fonts") config.stylix.fonts.packages);
+
+        # Variable fonts report their default 400 weight, so Rio otherwise
+        # stacks synthetic bold on top of the bold slot. Pin the weight axis.
+        # Unhinted outlines gain optical weight, so bias the axis values down
+        # to match the hinted 400/700 appearance.
+        fonts.hinting = false;
+        fonts.regular.weight = 350;
+        fonts.italic.weight = 350;
+        fonts.bold.weight = 650;
+        fonts.bold-italic.weight = 650;
 
         fonts.symbol-map = let
           mapRange = start: end: family: {
@@ -56,8 +77,6 @@
     };
 
     stylix.targets.rio.enable = true;
-
-    home.packages = with pkgs; [nerd-fonts.symbols-only];
 
     xdg.configFile."xdg-terminals.list".text = "rio.desktop\n";
   };

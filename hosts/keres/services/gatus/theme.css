@@ -1,8 +1,8 @@
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("/theme/space-grotesk.woff2") format("woff2");
+  font-family: "Sudo UI Var";
+  src: url("/theme/sudo-ui.woff2") format("woff2");
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 200 700;
   font-display: swap;
 }
 
@@ -59,7 +59,7 @@ html:root.dark {
 }
 
 html body {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Sudo UI Var", sans-serif;
   font-variant-numeric: tabular-nums;
 }
 

@@ -40,7 +40,11 @@
     };
   };
 
-  home-manager = {pkgs, ...}: {
+  home-manager = {
+    pkgs,
+    config,
+    ...
+  }: {
     fonts.fontconfig.enable = true;
 
     stylix.targets = {
@@ -49,14 +53,18 @@
     };
 
     home.packages = with pkgs; [
+      # keep-sorted start
+      config.stylix.fonts.monospace.package
+      config.stylix.fonts.sansSerif.package
+      config.stylix.fonts.serif.package
       corefonts # Microsoft Fonts
-      vista-fonts # More Microsoft Fonts
+      nerd-fonts.symbols-only
       noto-fonts
       noto-fonts-cjk-sans # Japanese, Korean, Chinese, etc
       noto-fonts-color-emoji
       self'.packages.apple-emoji
-      self'.packages.pragmata-pro
-      self'.packages.pragmata-pro-nf
+      vista-fonts # More Microsoft Fonts
+      # keep-sorted end
     ];
   };
 }
