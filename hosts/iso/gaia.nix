@@ -6,6 +6,7 @@
       fastfetch.enable = true;
       git.enable = true;
       nu.enable = true;
+      omp.enable = true;
       starship.enable = true;
       # keep-sorted end
     };
