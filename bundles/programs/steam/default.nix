@@ -2,7 +2,7 @@
   nixos = {pkgs, ...}: {
     programs.steam = {
       enable = true;
-      package = pkgs.steam.override {
+      package = pkgs.steamWithMillennium.override {
         extraProfile = ''
           export DXVK_HUD=compiler
           export PROTON_ENABLE_WAYLAND=1
