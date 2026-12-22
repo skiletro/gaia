@@ -1,97 +1,89 @@
 {
   lib,
-  rustPlatform,
+  stdenv,
   sources,
-  cacert,
-  aws-lc,
-  cmake,
-  cubeb,
-  pkg-config,
+  autoPatchelfHook,
+  dpkg,
   makeWrapper,
-  fontconfig,
-  openssl,
-  sqlite,
   alsa-lib,
-  libpulseaudio,
-  udev,
+  dbus,
+  fontconfig,
   libGL,
+  libpulseaudio,
   libx11,
+  libxcb,
   libxcursor,
   libxi,
-  libxrandr,
-  libxcb,
   libxkbcommon,
-  wayland,
+  libxrandr,
+  libxrender,
+  udev,
   vulkan-loader,
+  wayland,
   ...
 }: let
   runtimeLibraries = [
     alsa-lib
-    libpulseaudio
-    udev
+    dbus
+    fontconfig
     libGL
+    libpulseaudio
     libx11
+    libxcb
     libxcursor
     libxi
-    libxrandr
-    libxcb
     libxkbcommon
-    wayland
+    libxrandr
+    libxrender
+    udev
     vulkan-loader
+    wayland
   ];
 in
-  rustPlatform.buildRustPackage {
-    inherit (sources.romp) pname src;
-    version = lib.removePrefix "v" sources.romp.version;
-    cargoLock = sources.romp.cargoLock."Cargo.lock";
+  stdenv.mkDerivation {
+    inherit (sources.romp) pname version src;
 
     nativeBuildInputs = [
-      cmake
-      pkg-config
+      autoPatchelfHook
+      dpkg
       makeWrapper
-      rustPlatform.bindgenHook
     ];
-    buildInputs =
-      [
-        aws-lc
-        cubeb
-        fontconfig
-        openssl
-        sqlite
-      ]
-      ++ runtimeLibraries;
-    nativeCheckInputs = [cacert];
 
-    dontUseCmakeConfigure = true;
+    buildInputs = [stdenv.cc.cc.lib] ++ runtimeLibraries;
 
-    env.LIBCUBEB_SYS_USE_PKG_CONFIG = "1";
+    autoPatchelfIgnoreMissingDeps = ["libsteam_api.so"];
 
-    postPatch = ''
-      substituteInPlace crates/romp-app/src/paths.rs \
-        --replace-fail 'dir.join("shaders")' 'dir.join("../share/romp/shaders")'
-    '';
+    unpackCmd = "dpkg-deb -x $curSrc .";
+    sourceRoot = ".";
 
-    postInstall = ''
-      mkdir -p $out/share/romp
-      cp -r crates/romp-app/shaders $out/share/romp/
-      install -Dm644 packaging/linux/romp.desktop $out/share/applications/romp.desktop
-      install -Dm644 packaging/linux/romp.png $out/share/icons/hicolor/256x256/apps/romp.png
-      install -Dm644 packaging/linux/io.github.rompemu.romp.metainfo.xml \
+    installPhase = ''
+      runHook preInstall
+
+      install -Dm755 opt/romp/romp $out/libexec/romp/romp
+      install -Dm755 opt/romp/romp-runner $out/libexec/romp/romp-runner
+      cp -r opt/romp/shaders $out/libexec/romp/shaders
+
+      install -Dm644 usr/share/applications/romp.desktop \
+        $out/share/applications/romp.desktop
+      install -Dm644 usr/share/icons/hicolor/256x256/apps/romp.png \
+        $out/share/icons/hicolor/256x256/apps/romp.png
+      install -Dm644 usr/share/metainfo/io.github.rompemu.romp.metainfo.xml \
         $out/share/metainfo/io.github.rompemu.romp.metainfo.xml
-    '';
+      install -Dm644 usr/share/doc/romp/LICENSE $out/share/licenses/romp/LICENSE
 
-    postFixup = ''
-      for program in romp romp-runner; do
-        wrapProgram $out/bin/$program \
-          --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibraries}
-      done
+      makeWrapper $out/libexec/romp/romp $out/bin/romp \
+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibraries}
+      makeWrapper $out/libexec/romp/romp-runner $out/bin/romp-runner \
+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibraries}
+
+      runHook postInstall
     '';
 
     meta = {
       description = "Native player for games from your RomM library";
       homepage = "https://github.com/RompEmu/RomP";
       license = lib.licenses.gpl3Plus;
-      platforms = lib.platforms.linux;
+      platforms = ["x86_64-linux"];
       mainProgram = "romp";
     };
   }

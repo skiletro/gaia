@@ -76,29 +76,18 @@
         "version": "5.5.2"
     },
     "romp": {
-        "cargoLock": {
-            "Cargo.lock": [
-                "sha256-giGD5O7wCGFsHeiBhw_OMPgE0YJSNzEvdtWC1lDGS4k=/Cargo.lock",
-                {}
-            ]
-        },
+        "cargoLock": null,
         "date": null,
         "extract": null,
         "name": "romp",
         "passthru": null,
         "pinned": false,
         "src": {
-            "deepClone": false,
-            "fetchSubmodules": false,
-            "leaveDotGit": false,
             "name": null,
-            "owner": "RompEmu",
-            "repo": "RomP",
-            "rev": "v0.24.0",
-            "sha256": "sha256-giGD5O7wCGFsHeiBhw/OMPgE0YJSNzEvdtWC1lDGS4k=",
-            "sparseCheckout": [],
-            "type": "github"
+            "sha256": "sha256-R+wXvORD7aXqN9BauHedN6gujHBoRdTXCF2+1MWVQqA=",
+            "type": "url",
+            "url": "https://github.com/RompEmu/RomP/releases/download/v0.25.0/RomP-0.25.0-x86_64.deb"
         },
-        "version": "v0.24.0"
+        "version": "0.25.0"
     }
 }

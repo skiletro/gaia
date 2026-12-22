@@ -51,19 +51,10 @@
   };
   romp = {
     pname = "romp";
-    version = "v0.24.0";
-    src = fetchFromGitHub {
-      owner = "RompEmu";
-      repo = "RomP";
-      rev = "v0.24.0";
-      fetchSubmodules = false;
-      sha256 = "sha256-giGD5O7wCGFsHeiBhw/OMPgE0YJSNzEvdtWC1lDGS4k=";
-    };
-    cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-giGD5O7wCGFsHeiBhw_OMPgE0YJSNzEvdtWC1lDGS4k=/Cargo.lock";
-      outputHashes = {
-        
-      };
+    version = "0.25.0";
+    src = fetchurl {
+      url = "https://github.com/RompEmu/RomP/releases/download/v0.25.0/RomP-0.25.0-x86_64.deb";
+      sha256 = "sha256-R+wXvORD7aXqN9BauHedN6gujHBoRdTXCF2+1MWVQqA=";
     };
   };
 }

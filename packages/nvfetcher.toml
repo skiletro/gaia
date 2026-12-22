@@ -23,6 +23,6 @@ src.include_regex = '^\d+\.\d+\.\d+$'
 src.sort_version_key = "parse_version"
 
 [romp]
-cargo_lock = ["Cargo.lock"]
-fetch.github = "RompEmu/RomP"
+fetch.url = "https://github.com/RompEmu/RomP/releases/download/v$ver/RomP-$ver-x86_64.deb"
 src.github = "RompEmu/RomP"
+src.prefix = "v"
