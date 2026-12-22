@@ -57,7 +57,6 @@
       self'.packages.apple-emoji
       self'.packages.pragmata-pro
       self'.packages.pragmata-pro-nf
-      self'.packages.space-grotesk
     ];
   };
 }
