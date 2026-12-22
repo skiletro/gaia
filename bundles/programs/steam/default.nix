@@ -35,6 +35,8 @@
       gamescopeSession.enable = true;
     };
 
+    hardware.steam-hardware.enable = true;
+
     programs.gamescope.enable = true;
 
     environment.systemPackages = with pkgs; [
