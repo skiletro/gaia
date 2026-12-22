@@ -1,4 +1,4 @@
-{lib, ...}: {
+_: {
   nixos = {config, ...}: {
     programs.helium.policies = let
       extensions = {
@@ -26,7 +26,7 @@
       };
       ExtensionInstallForcelist = builtins.attrValues extensions;
 
-      BrowserThemeColor = lib.mkForce config.lib.stylix.colors.withHashtag.base00;
+      BrowserThemeColor = config.lib.stylix.colors.withHashtag.base00;
 
       BrowserSignin = 0;
       SyncDisabled = true;
