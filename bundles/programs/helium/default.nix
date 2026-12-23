@@ -10,7 +10,23 @@
 
     programs.helium = {
       enable = true;
-      package = pkgs.helium-wv;
+      # Sandboxes with a private /tmp (e.g. Steam's pressure-vessel) cannot reach
+      # Chromium's SingletonSocket in /tmp, so opening a link starts a second
+      # Helium instance on the same profile. Keep the socket under $HOME.
+      package = pkgs.helium.overrideAttrs (old: {
+        postFixup =
+          (old.postFixup or "")
+          + ''
+            mv "$out/bin/helium" "$out/bin/.helium-launcher"
+            cat > "$out/bin/helium" <<'EOF'
+            #!${pkgs.runtimeShell} -e
+            export TMPDIR="$HOME/.cache/helium"
+            ${pkgs.coreutils}/bin/mkdir -p -m 700 "$TMPDIR"
+            exec ${placeholder "out"}/bin/.helium-launcher "$@"
+            EOF
+            chmod +x "$out/bin/helium"
+          '';
+      });
       flags = [
         "--ozone-platform-hint=auto"
         "--enable-features=WaylandUnscaledTouchpadScrolling"
