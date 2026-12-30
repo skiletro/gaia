@@ -20,6 +20,7 @@
     base16Scheme = {
       scheme = "Catppuccin Midnight Rose";
       author = "Adapted from Catppuccin Mocha";
+      variant = "dark";
       base00 = "110d11"; # background - ink plum
       base01 = "0c090d"; # darker background
       base02 = "291e29"; # selection / surfaces

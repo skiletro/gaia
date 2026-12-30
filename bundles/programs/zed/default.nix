@@ -1,9 +1,16 @@
-{lib, ...}: {
+{
+  lib,
+  inputs',
+  ...
+}: {
   home-manager = {
     pkgs,
     config,
     ...
-  }: {
+  }: let
+    nib = inputs'.nib.packages.default;
+    nibZed = inputs'.nib.packages.zed-extension;
+  in {
     programs.zed-editor = {
       enable = true;
       package = pkgs.zed-editor_git;
@@ -26,7 +33,20 @@
         features.edit_prediction_provider = "none";
         git_panel.button = false;
         helix_mode = true;
+        languages.Nix = {
+          language_servers = [
+            "nib"
+            "!nil"
+            "!nixd"
+          ];
+        };
         load_direnv = "shell_hook";
+        lsp.nib = {
+          binary = {
+            path = lib.getExe nib;
+            arguments = ["lsp"];
+          };
+        };
         notification_panel.dock = "right";
         project_panel = {
           git_status = true;
@@ -45,13 +65,17 @@
           diagnostics = false;
         };
         title_bar.show_sign_in = false;
-        ui_font_size = lib.mkForce (config.stylix.fonts.sizes.terminal * 1.25);
+        ui_font_size = lib.mkForce (config.stylix.fonts.sizes.terminal * 1.3);
         # keep-sorted end
       };
-      extraPackages = with pkgs; [
-        nixd
-        nil
+      extraPackages = [
+        nib
       ];
+    };
+
+    xdg.dataFile = {
+      "zed/extensions/installed/nib/extension.toml".source = "${nibZed}/extension.toml";
+      "zed/extensions/installed/nib/extension.wasm".source = "${nibZed}/extension.wasm";
     };
 
     stylix.targets.zed.enable = true;

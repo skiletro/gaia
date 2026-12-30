@@ -1,4 +1,8 @@
-{lib, ...}: {
+{
+  lib,
+  inputs',
+  ...
+}: {
   requires = ["wakatime"];
 
   home-manager = {pkgs, ...}: {
@@ -11,9 +15,8 @@
         docker-compose-language-service # Docker Compose
         dockerfile-language-server # Dockerfile
         gopls # Go
+        inputs'.nib.packages.default
         marksman # Markdown
-        nil # Nix
-        nixd # Nix
         nufmt # Nu
         prettier # HTML/CSS/JS
         qt6.qtdeclarative # QML
@@ -37,6 +40,10 @@
             command = lib.getExe pkgs.harper;
             args = ["--stdio"];
             config.harper-ls.dialect = "British";
+          };
+          nib = {
+            command = lib.getExe inputs'.nib.packages.default;
+            args = ["lsp"];
           };
           wakatime = {
             command = "wakatime-ls";
@@ -88,10 +95,7 @@
               name = "nix";
               formatter.command = lib.getExe pkgs.alejandra;
               auto-format = true;
-              language-servers = [
-                "nixd"
-                "nil"
-              ];
+              language-servers = ["nib"];
             }
             {
               name = "tsx";
