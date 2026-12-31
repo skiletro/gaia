@@ -25,14 +25,14 @@
             "arch": "arm64",
             "finalImageName": null,
             "finalImageTag": null,
-            "imageDigest": "sha256:ee3898b0b4e820a3153a27e08fa8e4a6d697b6d1b54b28339c57912942e59a40",
+            "imageDigest": "sha256:98a1f0cb0aa21dea8eef92302cace537b88e6e07118db84afd5c51ec5abf7442",
             "imageName": "krateng/maloja",
-            "imageTag": "3.2.12",
+            "imageTag": "3.2.13",
             "os": "linux",
-            "sha256": "sha256-y6TmuD9YrCQepty35USG00jYAGbxxBYKhXZR66xgPbw=",
+            "sha256": "sha256-sBZgCE0ORkkE2fVnENqHRddER23DejJqQcEr/u1zePM=",
             "tlsVerify": null
         },
-        "version": "3.2.12"
+        "version": "3.2.13"
     },
     "modern-minimal-ui-sounds": {
         "cargoLock": null,
@@ -84,10 +84,10 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-R+wXvORD7aXqN9BauHedN6gujHBoRdTXCF2+1MWVQqA=",
+            "sha256": "sha256-2NVWvb83JdxPqh5AC8YW+aw054bnmWEICQkriWWnbmw=",
             "type": "url",
-            "url": "https://github.com/RompEmu/RomP/releases/download/v0.25.0/RomP-0.25.0-x86_64.deb"
+            "url": "https://github.com/RompEmu/RomP/releases/download/v0.26.1/RomP-0.26.1-x86_64.deb"
         },
-        "version": "0.25.0"
+        "version": "0.26.1"
     }
 }

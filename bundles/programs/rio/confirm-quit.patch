@@ -1,8 +1,6 @@
-diff --git a/frontends/rioterm/src/application.rs b/frontends/rioterm/src/application.rs
-index e0bbfbd..c7525da 100644
 --- a/frontends/rioterm/src/application.rs
 +++ b/frontends/rioterm/src/application.rs
-@@ -629,7 +629,13 @@ impl ApplicationHandler<EventPayload> for Application<'_> {
+@@ -778,7 +778,13 @@
              }
              RioEventType::Rio(RioEvent::Exit | RioEvent::Quit) => {
                  if let Some(route) = self.router.routes.get_mut(&window_id) {
@@ -16,11 +14,11 @@ index e0bbfbd..c7525da 100644
 +                    {
                          route.confirm_quit();
                      } else {
-                         route.quit();
-@@ -1185,7 +1191,13 @@ impl ApplicationHandler<EventPayload> for Application<'_> {
+                         event_loop.exit();
+@@ -1436,7 +1442,13 @@
                      return;
                  }
-
+ 
 -                if self.config.confirm_before_quit {
 +                let has_foreground_process = route
 +                    .window
@@ -32,14 +30,13 @@ index e0bbfbd..c7525da 100644
                      route.confirm_quit();
                      return;
                  } else {
-diff --git a/frontends/rioterm/src/context/mod.rs b/frontends/rioterm/src/context/mod.rs
-index 750585a..367cd74 100644
 --- a/frontends/rioterm/src/context/mod.rs
 +++ b/frontends/rioterm/src/context/mod.rs
-@@ -91,6 +91,19 @@ impl<T: EventListener> Context<T> {
+@@ -115,6 +115,19 @@
+ 
          self.renderable_content.selection_range = selection_range;
      }
-
++
 +    /// Returns true when the pty's foreground process group differs from the
 +    /// shell itself, meaning a program is currently running in the terminal.
 +    #[cfg(not(target_os = "windows"))]
@@ -52,14 +49,13 @@ index 750585a..367cd74 100644
 +    pub fn has_foreground_process(&self) -> bool {
 +        false
 +    }
-+
-     #[inline]
-     pub fn cursor_from_ref(&self) -> Cursor {
-         Cursor {
-@@ -914,6 +927,13 @@ impl<T: EventListener + Clone + std::marker::Send + 'static> ContextManager<T> {
-         self.contexts[self.current_index].current()
+ }
+ 
+ #[derive(Clone, Default)]
+@@ -1378,6 +1391,13 @@
+         self.contexts[self.current_index].current_mut()
      }
-
+ 
 +    /// True when any tab or split runs a foreground process other than its shell.
 +    pub fn has_foreground_process(&self) -> bool {
 +        self.contexts
@@ -67,6 +63,6 @@ index 750585a..367cd74 100644
 +            .any(|context| context.current().has_foreground_process())
 +    }
 +
-     #[inline]
-     pub fn current_mut(&mut self) -> &mut Context<T> {
-         self.contexts[self.current_index].current_mut()
+     /// Move to the next or previous tab without syncing the route, so a
+     /// caller that goes on to pick a split in that tab syncs once, for the
+     /// pane that will actually show; a sync in between would tell the

@@ -30,8 +30,8 @@
             LINE=$(grep -n '^@use\|^@forward' stylesheets/manifest.scss | tail -1 | cut -d: -f1)
             sed -i "''${LINE}a @import \"stylix.css\";" stylesheets/manifest.scss
 
-            sed -i "s/Inter/'${config.stylix.fonts.sansSerif.name}'/g" ts/axo/_tailwind-theme/fonts.css
-            sed -i "s/SF Mono/${config.stylix.fonts.monospace.name}/g" ts/axo/_tailwind-theme/fonts.css
+            sed -i "s/Inter/'${config.stylix.fonts.sansSerif.name}'/g" packages/axo/src/_tailwind-theme/fonts.css
+            sed -i "s/SF Mono/${config.stylix.fonts.monospace.name}/g" packages/axo/src/_tailwind-theme/fonts.css
           '';
       }))
     ];

@@ -16,12 +16,12 @@
   };
   maloja = {
     pname = "maloja";
-    version = "3.2.12";
+    version = "3.2.13";
     src = dockerTools.pullImage {
       imageName = "krateng/maloja";
-      imageDigest = "sha256:ee3898b0b4e820a3153a27e08fa8e4a6d697b6d1b54b28339c57912942e59a40";
-      sha256 = "sha256-y6TmuD9YrCQepty35USG00jYAGbxxBYKhXZR66xgPbw=";
-      finalImageTag = "3.2.12";
+      imageDigest = "sha256:98a1f0cb0aa21dea8eef92302cace537b88e6e07118db84afd5c51ec5abf7442";
+      sha256 = "sha256-sBZgCE0ORkkE2fVnENqHRddER23DejJqQcEr/u1zePM=";
+      finalImageTag = "3.2.13";
       os = "linux";
       arch = "arm64";
     };
@@ -51,10 +51,10 @@
   };
   romp = {
     pname = "romp";
-    version = "0.25.0";
+    version = "0.26.1";
     src = fetchurl {
-      url = "https://github.com/RompEmu/RomP/releases/download/v0.25.0/RomP-0.25.0-x86_64.deb";
-      sha256 = "sha256-R+wXvORD7aXqN9BauHedN6gujHBoRdTXCF2+1MWVQqA=";
+      url = "https://github.com/RompEmu/RomP/releases/download/v0.26.1/RomP-0.26.1-x86_64.deb";
+      sha256 = "sha256-2NVWvb83JdxPqh5AC8YW+aw054bnmWEICQkriWWnbmw=";
     };
   };
 }
