@@ -48,6 +48,8 @@
       };
     };
 
+    ncro.url = "github:manic-systems/ncro";
+
     nib = {
       url = "github:manic-systems/nib";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -127,26 +129,5 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # keep-sorted end
-  };
-
-  nixConfig = {
-    extra-trusted-substituters = [
-      # keep-sorted start
-      "https://asahix.cachix.org"
-      "https://nix-community.cachix.org"
-      "https://noctalia.cachix.org"
-      "https://nyx-cache.chaotic.cx/"
-      "https://sonora.cachix.org"
-      # keep-sorted end
-    ];
-    extra-trusted-public-keys = [
-      # keep-sorted start
-      "asahix.cachix.org-1:SDzLl9HW7kV2h/6yBCZwjhveL2HUjjdI0x+qFB0I54Y="
-      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-      "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
-      "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q="
-      # keep-sorted end
-    ];
   };
 }

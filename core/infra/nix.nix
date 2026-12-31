@@ -1,6 +1,4 @@
-{self, ...}: let
-  flakeConfig = (import "${self}/flake.nix").nixConfig;
-
+let
   megabytes = num: num * 1000 * 1000;
 
   settings = pkgs: {
@@ -26,8 +24,6 @@
       package = pkgs.lixPackageSets.stable.lix;
       channel.enable = false;
       settings = {
-        extra-substituters = flakeConfig.extra-trusted-substituters;
-        inherit (flakeConfig) extra-trusted-substituters extra-trusted-public-keys;
         experimental-features = [
           "nix-command"
           "flakes"
